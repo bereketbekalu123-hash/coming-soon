@@ -1,0 +1,148 @@
+ /* jonsefin sans  */
+ @import url('https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@100..700&display=swap');
+
+*::after,
+*::before{
+margin-top: 0;
+}
+/* variable  */
+:root{
+  --red:hsl(0, 93%, 68%);
+  --pink:hsl(0, 36%, 70%);
+  --gray:hsl(0, 44%, 27%);
+}
+/* common  */
+img{
+  width: 100%;
+  display: block;
+  object-fit: cover;
+
+}
+p{
+  font-size: clamp(.8rem, .2rem + 2.3vmax, 1.2rem);
+}
+h1{
+  font-size: 2.3rem;
+}
+body{
+  margin: 0;
+  padding: 0;
+  font-family: "josefin sans", sans-serif;
+  min-height: 100vh;
+}
+
+.container{
+  width: 80%;
+  margin:0 auto;
+}
+header{
+  padding:2rem 0;
+}
+.logo-img{
+  width: 8rem;
+}
+/* main  */
+.main{
+  background: linear-gradient( 135deg,hsl(0, 0%, 100%),hsl(0, 100%, 98%));
+
+}
+.main__info{
+  text-align: center;
+  padding: 3.5rem 0;
+}
+.main__title{
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing:.7rem;
+  margin-bottom: 1rem;
+  line-height: 110%;
+}
+.bold{
+  color: var(--pink);
+  font-weight:300;
+}
+.main__text{
+  color: var(--pink);
+  font-weight: 400;
+  line-height: 160%;
+  margin-bottom: 2.5rem;
+}
+/* input  */
+.form__ctr{
+  /* outline: 2px solid black; */
+  display: flex;
+  align-items: center;
+  max-width: 100%;
+  position: relative;
+}
+.form__email{
+  padding:.8rem 4rem .8rem .8rem;
+  border: 1px solid var(--pink);
+  border-radius: 1rem;
+  width: 100%;
+
+}
+.main-btn{
+  padding: .8rem  1.5rem;
+  border-radius: 1.3rem;
+  background: linear-gradient( 135deg,hsl(0, 80%, 86%), hsl(0, 74%, 74%));
+  border: 1px solid var(--pink);
+  position: absolute;
+  right:-.3rem;
+  bottom:0;
+  height:100%
+}
+.main-btn:hover{
+  opacity: .8;
+  cursor: pointer;
+}
+.form__email:focus,.main-btn:focus{
+  outline: 1px solid var(--red);
+}
+::placeholder{
+  color: var(--pink);
+}
+/* media  */
+@media (min-width:50rem) {
+  .grid{
+    display: grid;
+    min-height: 100vh;
+    grid-template-columns: 1.7fr 1fr;
+    grid-template-rows: auto 1fr ;
+  }
+  .hero-picture{
+    grid-row: span 2;
+    height: 100%;
+  }
+  .container{
+    width: 55%;
+  }
+  .logo-img{
+    width: 10rem;
+  }
+  .main__info{
+    text-align: start;
+    padding: 2rem 0;
+  }
+  .main__title{
+    font-size: 3.7rem;
+    letter-spacing: 1rem;
+  }
+  .main__text{
+    font-size: 1rem;
+  }
+  .form__email{
+    padding:1rem 5.7rem 1rem 1rem;
+}
+.main-btn{
+  padding: .8rem  2.2rem;
+  border-radius: 1.5rem;
+
+}
+  .hero-img{
+    height: 100%;
+  }
+
+}
+.attribution { font-size: 0.6875rem; text-align: center;background:hsl(0, 100%, 98%) }
+    .attribution a { color:var(--red); }
