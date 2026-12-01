@@ -1,6 +1,7 @@
  /* jonsefin sans  */
  @import url('https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@100..700&display=swap');
 
+ *,
 *::after,
 *::before{
 margin-top: 0;
@@ -44,11 +45,11 @@ header{
 /* main  */
 .main{
   background: linear-gradient( 135deg,hsl(0, 0%, 100%),hsl(0, 100%, 98%));
-
 }
 .main__info{
   text-align: center;
   padding: 3.5rem 0;
+
 }
 .main__title{
   font-weight: 600;
@@ -69,7 +70,6 @@ header{
 }
 /* input  */
 .form__ctr{
-  /* outline: 2px solid black; */
   display: flex;
   align-items: center;
   max-width: 100%;
@@ -80,7 +80,7 @@ header{
   border: 1px solid var(--pink);
   border-radius: 1rem;
   width: 100%;
-
+  background:hsl(0, 100%, 98%);
 }
 .main-btn{
   padding: .8rem  1.5rem;
@@ -102,47 +102,81 @@ header{
 ::placeholder{
   color: var(--pink);
 }
+
 /* media  */
 @media (min-width:50rem) {
   .grid{
     display: grid;
     min-height: 100vh;
     grid-template-columns: 1.7fr 1fr;
-    grid-template-rows: auto 1fr ;
+    grid-template-rows: auto 1fr auto ;
+    background-color: white;
   }
-  .hero-picture{
-    grid-row: span 2;
-    height: 100%;
+
+  .main{
+    grid-column: 1/-1;
+    grid-row: 1/-1;
+    display: grid;
+    grid-template-columns: subgrid;
+    grid-template-rows: subgrid;
+  }
+  .header{
+    padding:3rem 0 ;
+    grid-column: 1/2;
+    grid-row: 1/2;
+    z-index: 1;
+  }
+.hero__picture{
+    grid-row: 1/-1;
+    grid-row: span 3;
+    grid-column: 2/-1;
+  }
+  footer{
+    grid-row: 3/-1;
+    grid-column: 1/2;
   }
   .container{
-    width: 55%;
+    width: 53%;
   }
   .logo-img{
     width: 10rem;
   }
   .main__info{
     text-align: start;
-    padding: 2rem 0;
+    margin: auto 0;
   }
-  .main__title{
-    font-size: 3.7rem;
-    letter-spacing: 1rem;
-  }
+
+.main__title{
+    font-size: 3.5rem;
+    letter-spacing: 1.15rem;
+}
+.bold{
+  font-weight: 325;
+}
   .main__text{
     font-size: 1rem;
-  }
-  .form__email{
+}
+.form__email{
     padding:1rem 5.7rem 1rem 1rem;
 }
 .main-btn{
   padding: .8rem  2.2rem;
   border-radius: 1.5rem;
-
 }
-  .hero-img{
-    height: 100%;
-  }
-
+.hero-img{
+  height: 100%;
+}
+.grid::before{
+  content: "";
+  grid-column: 1/2;
+  grid-row: 1/-1;
+  background:url(./images/bg-pattern-desktop.svg);
+  z-index: 0;
+  background-color:rgba(238, 199, 205, 0.473);
+  background-repeat: no-repeat;
+  background-position: bottom  right;
+  opacity:.3;
+}
 }
 .attribution { font-size: 0.6875rem; text-align: center;background:hsl(0, 100%, 98%) }
     .attribution a { color:var(--red); }
