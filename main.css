@@ -1,30 +1,31 @@
  /* jonsefin sans  */
- @import url('https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@100..700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@100..700&display=swap');
 
  *,
 *::after,
 *::before{
 margin-top: 0;
+box-sizing: border-box;
 }
+
 /* variable  */
 :root{
   --red:hsl(0, 93%, 68%);
   --pink:hsl(0, 36%, 70%);
   --gray:hsl(0, 44%, 27%);
 }
+
 /* common  */
 img{
   width: 100%;
   display: block;
   object-fit: cover;
+}
 
-}
 p{
-  font-size: clamp(.8rem, .2rem + 2.3vmax, 1.2rem);
+  font-size: .9rem
 }
-h1{
-  font-size: 2.3rem;
-}
+
 body{
   margin: 0;
   padding: 0;
@@ -36,61 +37,73 @@ body{
   width: 80%;
   margin:0 auto;
 }
+
+.grid{
+  background: linear-gradient( 135deg,hsl(0, 0%, 100%),hsl(0, 100%, 98%));
+  min-height: 100vh;
+}
 header{
   padding:2rem 0;
 }
 .logo-img{
-  width: 8rem;
+  width: 6.5rem;
 }
 /* main  */
-.main{
-  background: linear-gradient( 135deg,hsl(0, 0%, 100%),hsl(0, 100%, 98%));
-}
 .main__info{
   text-align: center;
-  padding: 3.5rem 0;
-
+  padding: 4rem 0;
 }
-.main__title{
+.title{
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing:.7rem;
+  font-size: 2.5rem;
   margin-bottom: 1rem;
-  line-height: 110%;
+  line-height: 100%;
 }
 .bold{
   color: var(--pink);
   font-weight:300;
 }
-.main__text{
+.text{
   color: var(--pink);
   font-weight: 400;
-  line-height: 160%;
-  margin-bottom: 2.5rem;
+  line-height: 1.55;
+  margin-bottom: 2rem;
 }
 /* input  */
 .form__ctr{
   display: flex;
+  /* outline: 2px solid blue; */
   align-items: center;
   max-width: 100%;
   position: relative;
+
 }
 .form__email{
-  padding:.8rem 4rem .8rem .8rem;
+  padding:.5rem 4.5rem .5rem 1.5rem;
   border: 1px solid var(--pink);
-  border-radius: 1rem;
+  border-radius: 1.75rem;
   width: 100%;
-  background:hsl(0, 100%, 98%);
+  height: 3rem;
+  font-size: 1rem;
+
 }
 .main-btn{
-  padding: .8rem  1.5rem;
-  border-radius: 1.3rem;
-  background: linear-gradient( 135deg,hsl(0, 80%, 86%), hsl(0, 74%, 74%));
-  border: 1px solid var(--pink);
   position: absolute;
+  background: linear-gradient( 135deg,hsl(0, 80%, 86%), hsl(0, 74%, 74%));
   right:-.3rem;
-  bottom:0;
-  height:100%
+  bottom: 0;
+  top: 0;
+  width:3.9rem;
+  border-radius: 1.75rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border: 1px solid var(--pink);
+}
+.main-btn__icon{
+  width: .8rem;
 }
 .main-btn:hover{
   opacity: .8;
@@ -101,16 +114,68 @@ header{
 }
 ::placeholder{
   color: var(--pink);
+  opacity: .5;
 }
 
-/* media  */
-@media (min-width:50rem) {
+.attribution {
+  font-size: 0.6875rem;
+  margin-top: auto;
+  text-align: center;background:hsl(0, 100%, 98%) }
+    .attribution a { color:var(--red); }
+
+/* media  tablet */
+@media (min-width:40rem){
+.container--main{
+  width:58.5%
+}
+
+.title{
+  font-size: 4rem;
+  letter-spacing: 17.8px;
+  line-height: 1.10;
+  margin-bottom: 2rem;
+}
+
+.form__email{
+  height: 3.5rem;
+  padding:1rem 7rem 1rem 2rem;
+}
+
+.main-btn{
+  width:6.5rem;
+}
+
+.text{
+  font-size: 1rem;
+  line-height: 2.15;
+}
+}
+
+  /* small desktop
+  * did this because i want to give good layout for small laptops */
+
+@media (min-width:62.5rem){
   .grid{
     display: grid;
     min-height: 100vh;
-    grid-template-columns: 1.7fr 1fr;
+    grid-template-columns: 1.5fr 1fr;
     grid-template-rows: auto 1fr auto ;
     background-color: white;
+  }
+
+  .header{
+    padding-bottom: 0;
+    grid-column: 1/2;
+    grid-row: 1/2;
+    z-index: 1;
+  }
+
+  .logo-img{
+    width: 8rem;
+  }
+
+  .container{
+    width: 55.5%;
   }
 
   .main{
@@ -119,64 +184,68 @@ header{
     display: grid;
     grid-template-columns: subgrid;
     grid-template-rows: subgrid;
-  }
-  .header{
-    padding:3rem 0 ;
-    grid-column: 1/2;
-    grid-row: 1/2;
-    z-index: 1;
-  }
-.hero__picture{
-    grid-row: 1/-1;
-    grid-row: span 3;
-    grid-column: 2/-1;
-  }
-  footer{
-    grid-row: 3/-1;
-    grid-column: 1/2;
-  }
-  .container{
-    width: 53%;
-  }
-  .logo-img{
-    width: 10rem;
-  }
+}
+
   .main__info{
     text-align: start;
     margin: auto 0;
   }
 
-.main__title{
+.hero__picture{
+    grid-row: 1/-1;
+    grid-row: span 3;
+    grid-column: 2/-1;
+  }
+
+  .title{
     font-size: 3.5rem;
     letter-spacing: 1.15rem;
 }
-.bold{
-  font-weight: 325;
-}
-  .main__text{
-    font-size: 1rem;
-}
-.form__email{
-    padding:1rem 5.7rem 1rem 1rem;
-}
-.main-btn{
-  padding: .8rem  2.2rem;
-  border-radius: 1.5rem;
-}
+
 .hero-img{
   height: 100%;
 }
+
+footer{
+  grid-row: 3/-1;
+  grid-column: 1/2;
+}
+
 .grid::before{
   content: "";
   grid-column: 1/2;
   grid-row: 1/-1;
   background:url(./images/bg-pattern-desktop.svg);
-  z-index: 0;
-  background-color:rgba(238, 199, 205, 0.473);
   background-repeat: no-repeat;
-  background-position: bottom  right;
-  opacity:.3;
+  background-position: right top ;
+  background-size: cover;
+}
+
+.attribution {
+  font-size: .7rem;
 }
 }
-.attribution { font-size: 0.6875rem; text-align: center;background:hsl(0, 100%, 98%) }
-    .attribution a { color:var(--red); }
+
+
+/* media large desktop  */
+@media (min-width:83rem){
+
+  .grid{
+    grid-template-columns: 0.5764fr 0.4236fr;
+    grid-template-rows: auto auto auto ;
+  }
+
+  .header{
+    padding-top: 5rem ;
+  }
+
+  .logo-img{
+    width: 10rem;
+  }
+
+  .main__info{
+    padding: 8.5rem 0;
+    text-align: start;
+    margin: auto 0;
+  }
+}
