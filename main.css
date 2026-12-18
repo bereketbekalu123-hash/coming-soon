@@ -74,8 +74,7 @@ header{
 /* input  */
 .form__ctr{
   display: flex;
-  /* outline: 2px solid blue; */
-  align-items: center;
+    align-items: center;
   max-width: 100%;
   position: relative;
 
@@ -87,6 +86,18 @@ header{
   width: 100%;
   height: 3rem;
   font-size: 1rem;
+}
+
+.sr-only{
+  position:absolute;
+  height: 1px;
+  width: 1px;
+  clip:rect(0, 0, 0, 0);
+  padding: 0;
+  margin: -1px;
+  white-space: nowrap;
+  overflow: hidden;
+  border: 0;
 
 }
 .main-btn{
@@ -102,13 +113,16 @@ header{
   align-items: center;
   border: 1px solid var(--pink);
 }
+
 .main-btn__icon{
   width: .8rem;
 }
+
 .main-btn:hover{
   opacity: .8;
   cursor: pointer;
 }
+
 .form__email:focus,.main-btn:focus{
   outline: 1px solid var(--red);
 }
@@ -126,7 +140,7 @@ header{
 /* media  tablet */
 @media (min-width:40rem){
 .container--main{
-  width:58.5%
+  width:58.5%;
 }
 
 .title{
@@ -186,6 +200,10 @@ header{
     grid-template-rows: subgrid;
 }
 
+.container--main{
+  width:54%;
+}
+
   .main__info{
     text-align: start;
     margin: auto 0;
@@ -201,7 +219,9 @@ header{
     font-size: 3.5rem;
     letter-spacing: 1.15rem;
 }
-
+  .text{
+    /* max-width: 451px; */
+  }
 .hero-img{
   height: 100%;
 }
@@ -228,7 +248,7 @@ footer{
 
 
 /* media large desktop  */
-@media (min-width:83rem){
+@media (min-width:84rem){
 
   .grid{
     grid-template-columns: 0.5764fr 0.4236fr;
